@@ -1,0 +1,35 @@
+{% extends 'Home/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="page-wrapper">
+   <div class="content container-fluid">
+      <div class="page-header">
+         <div class="row align-items-center">
+            <div class="col">
+               <h3 class="page-title">Delete Leave Application</h3>
+               <ul class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="{% url 'list-leave' %}">Leave Applications</a></li>
+                  <li class="breadcrumb-item active">Delete Leave</li>
+               </ul>
+            </div>
+         </div>
+      </div>
+      <div class="row">
+         <div class="col-sm-12">
+            <div class="card">
+               <div class="card-body">
+                  <p>Are you sure you want to delete the leave application for <strong>{{ leave.student_name }}</strong> ({{ leave.from_date|date:"d M Y" }} to {{ leave.to_date|date:"d M Y" }})?</p>
+                  <form method="POST">
+                     {% csrf_token %}
+                     <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                     <a href="{% url 'list-leave' %}" class="btn btn-secondary ml-2">Cancel</a>
+                  </form>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+{% endblock content %}

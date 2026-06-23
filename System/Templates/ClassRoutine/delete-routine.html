@@ -1,0 +1,35 @@
+{% extends 'Home/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="page-wrapper">
+   <div class="content container-fluid">
+      <div class="page-header">
+         <div class="row align-items-center">
+            <div class="col">
+               <h3 class="page-title">Delete Class Routine</h3>
+               <ul class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="{% url 'list-routine' %}">Class Routine</a></li>
+                  <li class="breadcrumb-item active">Delete Routine</li>
+               </ul>
+            </div>
+         </div>
+      </div>
+      <div class="row">
+         <div class="col-sm-12">
+            <div class="card">
+               <div class="card-body">
+                  <p>Are you sure you want to delete the routine for <strong>{{ routine.subject.name }}</strong> on {{ routine.day }} ({{ routine.start_time|time:"H:i" }} - {{ routine.end_time|time:"H:i" }})?</p>
+                  <form method="POST">
+                     {% csrf_token %}
+                     <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                     <a href="{% url 'list-routine' %}" class="btn btn-secondary ml-2">Cancel</a>
+                  </form>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+{% endblock content %}

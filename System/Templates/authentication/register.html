@@ -1,0 +1,123 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+
+    <title>Register</title>
+
+    <link rel="shortcut icon" href="{% static 'assets/img/favicon.png' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'assets/plugins/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/plugins/fontawesome/css/fontawesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/plugins/fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="main-wrapper login-body">
+        <div class="login-wrapper">
+            <div class="container">
+
+                <div class="loginbox">
+
+                    <!-- LEFT -->
+                    <div class="login-left">
+                        <img class="img-fluid" src="{% static 'assets/img/logo-white.png' %}" alt="Logo">
+                    </div>
+
+                    <!-- RIGHT -->
+                    <div class="login-right">
+                        <div class="login-right-wrap">
+
+                            <h1>Register</h1>
+                            <p class="account-subtitle">Create your account</p>
+
+                            <!-- MESSAGES -->
+                            {% if messages %}
+                            {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                                {{ message }}
+                                
+                            </div>
+                            {% endfor %}
+                            {% endif %}
+
+                            <!-- FORM -->
+                            <form method="POST" action="{% url 'signup' %}">
+                                {% csrf_token %}
+
+                                <div class="form-group mb-3">
+                                    <input class="form-control" type="text" name="first_name" placeholder="First Name"
+                                        required>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <input class="form-control" type="text" name="last_name" placeholder="Last Name"
+                                        required>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <input class="form-control" type="email" name="email" placeholder="Email" required>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <input class="form-control" type="password" name="password" placeholder="Password"
+                                        required>
+                                </div>
+
+                                <!-- CHECKBOX ROLES -->
+                                <label><b>Select Role</b></label>
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="role" value="student" required>
+                                    <label class="form-check-label">Student</label>
+                                </div>
+
+
+
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="radio" name="role" value="admin">
+                                    <label class="form-check-label">Admin</label>
+                                </div>
+
+
+
+                                <!-- SUBMIT -->
+                                <div class="form-group">
+                                    <button class="btn btn-primary btn-block w-100" type="submit">
+                                        Register
+                                    </button>
+                                </div>
+
+                            </form>
+
+                            <!-- LOGIN LINK -->
+                            <div class="text-center dont-have">
+                                Already have an account?
+                                <a href="{% url 'login' %}">Login</a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'assets/js/jquery-3.6.0.min.js' %}"></script>
+    <script src="{% static 'assets/js/popper.min.js' %}"></script>
+    <script src="{% static 'assets/plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'assets/js/script.js' %}"></script>
+
+</body>
+
+</html>

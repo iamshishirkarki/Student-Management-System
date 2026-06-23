@@ -1,0 +1,88 @@
+{% extends 'Home/base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+   label.required::after {
+      content: " *";
+      color: red;
+   }
+</style>
+
+<div class="page-wrapper">
+   <div class="content container-fluid">
+      <div class="page-header">
+         <div class="row align-items-center">
+            <div class="col">
+               <h3 class="page-title">Add Subject</h3>
+               <ul class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="{% url 'list-subject' %}">Subjects</a></li>
+                  <li class="breadcrumb-item active">Add Subject</li>
+               </ul>
+            </div>
+         </div>
+      </div>
+      <div class="row">
+         <div class="col-sm-12">
+            <div class="card">
+               <div class="card-body">
+                  {% if messages %}
+                  {% for message in messages %}
+                  <div class="alert alert-success alert-dismissible fade show" role="alert">
+                     {{ message }}
+                  </div>
+                  {% endfor %}
+                  {% endif %}
+                  <form method="POST">
+                     {% csrf_token %}
+
+                     <div class="row">
+
+                        <div class="col-12">
+                           <h5 class="form-title"><span>Subject Information</span></h5>
+                        </div>
+
+                        <!-- Subject Name -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Subject Name</label>
+                              <input type="text" class="form-control" name="name" required>
+                           </div>
+                        </div>
+
+                        <!-- Subject Code -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Subject Code</label>
+                              <input type="text" class="form-control" name="code" required>
+                              {% if subjectForm.code.errors %}
+                              <small class="text-danger">
+                                 {{ subjectForm.code.errors.0 }}
+                              </small>
+                              {% endif %}
+                           </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="col-12">
+                           <div class="form-group">
+                              <label>Description</label>
+                              <textarea class="form-control" name="description" rows="3"></textarea>
+                           </div>
+                        </div>
+
+                     </div>
+                     <!-- Submit -->
+                     <div class="col-12">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                     </div>
+
+                  </form>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+{% endblock content %}

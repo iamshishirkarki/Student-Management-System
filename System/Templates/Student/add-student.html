@@ -1,0 +1,276 @@
+{% extends 'Home/base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+   label.required::after {
+      content: " *";
+      color: red;
+   }
+</style>
+
+<div class="page-wrapper">
+   <div class="content container-fluid">
+      <div class="page-header">
+         <div class="row align-items-center">
+            <div class="col">
+               <h3 class="page-title">Add Students</h3>
+               <ul class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="{% url 'list-student' %}">Students</a></li>
+                  <li class="breadcrumb-item active">Add Students</li>
+               </ul>
+            </div>
+         </div>
+      </div>
+      <div class="row">
+         <div class="col-sm-12">
+            <div class="card">
+               <div class="card-body">
+                  {% if messages %}
+                  {% for message in messages %}
+                  <div class="alert alert-success alert-dismissible fade show" role="alert">
+                     {{ message }}
+                  </div>
+                  {% endfor %}
+                  {% endif %}
+                  <form method="POST" enctype="multipart/form-data">
+                     <!-- enctype="multipart/form-data"> is used for uploading files -->
+
+                     {% csrf_token %}
+
+                     <div class="row">
+
+                        <div class="col-12">
+                           <h5 class="form-title"><span>Student Information</span></h5>
+                        </div>
+
+                        <!-- First Name -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">First Name</label>
+                              <input type="text" class="form-control" name="first_name" required>
+                           </div>
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Last Name</label>
+                              <input type="text" class="form-control" name="last_name" required>
+                           </div>
+                        </div>
+
+                        <!-- Student ID -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Student ID</label>
+
+                              <input type="text" name="student_id" class="form-control">
+
+                              {% if studentForm.student_id.errors %}
+                              <small class="text-danger">
+                                 {{ studentForm.student_id.errors.0 }}
+                              </small>
+                              {% endif %}
+                           </div>
+                        </div>
+
+                        <!-- Gender -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Gender</label>
+                              <select name="gender" class="form-control" required>
+                                 <option value="" selected>Select Gender</option>
+                                 <option value="Male">Male</option>
+                                 <option value="Female">Female</option>
+                                 <option value="Other">Other</option>
+                              </select>
+                           </div>
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Date of Birth</label>
+                              <input type="date" class="form-control" name="date_of_birth" required>
+                           </div>
+                        </div>
+
+                        <!-- Class -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Class</label>
+                              <input type="text" class="form-control" name="student_class" required>
+                           </div>
+                        </div>
+
+                        <!-- Religion -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Religion</label>
+                              <input type="text" class="form-control" name="religion" >
+                           </div>
+                        </div>
+
+                        <!-- Joining Date -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Joining Date</label>
+                              <input type="date" class="form-control" name="joining_date" required>
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Email</label>
+                              <input type="email" class="form-control" name="student_email">
+                           </div>
+                        </div>
+
+                        <!-- Mobile Number -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Mobile Number</label>
+                              <input type="text" class="form-control" name="student_number" required>
+               {% if studentForm.student_number.errors %}
+               <small class="text-danger">
+                  {{ studentForm.student_number.errors.0 }}
+               </small>
+               {% endif %}
+                           </div>
+                        </div>
+
+                        <!-- Admission Number -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Admission Number</label>
+                              <input type="text" class="form-control" name="admission_number" required>
+                           </div>
+                        </div>
+
+                        <!-- Section -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Section</label>
+                              <input type="text" class="form-control" name="section" required>
+                           </div>
+                        </div>
+
+                        <!-- Image -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Student Image</label>
+                              <input type="file" class="form-control" name="student_image" required>
+                           </div>
+                        </div>
+
+                        <!-- Parent Section -->
+                        <div class="col-12">
+                           <h5 class="form-title"><span>Parent Information</span></h5>
+                        </div>
+
+                        <!-- Father Name -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Father's Name</label>
+                              <input type="text" class="form-control" name="father_name" required>
+                           </div>
+                        </div>
+
+                        <!-- Father Occupation -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Father's Occupation</label>
+                              <input type="text" class="form-control" name="father_occupation">
+                           </div>
+                        </div>
+
+                        <!-- Father Mobile -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Father's Mobile</label>
+                              <input type="text" class="form-control" name="father_mobile" required>
+                              {% if parentForm.father_mobile.errors %}
+                              <small class="text-danger">
+                                 {{parentForm.father_mobile.errors.0}}
+                              </small>
+                              {% endif %}
+                           </div>
+                        </div>
+
+                        <!-- Father Email -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Father's Email</label>
+                              <input type="email" class="form-control" name="father_email">
+                           </div>
+                        </div>
+
+                        <!-- Mother Name -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Mother's Name</label>
+                              <input type="text" class="form-control" name="mother_name" required>
+                           </div>
+                        </div>
+
+                        <!-- Mother Occupation -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Mother's Occupation</label>
+                              <input type="text" class="form-control" name="mother_occupation">
+                           </div>
+                        </div>
+
+                        <!-- Mother Mobile -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Mother's Mobile</label>
+                              <input type="text" class="form-control" name="mother_mobile" required>
+                              {% if parentForm.mother_mobile.errors %}
+                              <small>
+                                 {{parentForm.mother_mobile.errors.0}}
+                              </small>
+                              {% endif %}
+                           </div>
+                        </div>
+
+                        <!-- Mother Email -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Mother's Email</label>
+                              <input type="email" class="form-control" name="mother_email">
+                           </div>
+                        </div>
+
+                        <!-- Present Address -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Present Address</label>
+                              <textarea class="form-control" name="present_address" required></textarea>
+                           </div>
+                        </div>
+
+                        <!-- Permanent Address -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Permanent Address</label>
+                              <textarea class="form-control" name="permanent_address" required></textarea>
+                           </div>
+                        </div>
+
+                     </div>
+                     <!-- Submit -->
+                     <div class="col-12">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                     </div>
+
+                  </form>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+{% endblock content %}

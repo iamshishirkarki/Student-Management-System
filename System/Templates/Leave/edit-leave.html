@@ -1,0 +1,88 @@
+{% extends 'Home/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="page-wrapper">
+   <div class="content container-fluid">
+      <div class="page-header">
+         <div class="row align-items-center">
+            <div class="col">
+               <h3 class="page-title">Edit Leave Application</h3>
+               <ul class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="{% url 'list-leave' %}">Leave Applications</a></li>
+                  <li class="breadcrumb-item active">Edit Leave</li>
+               </ul>
+            </div>
+         </div>
+      </div>
+
+      <div class="row">
+         <div class="col-sm-12">
+            <div class="card">
+               <div class="card-body">
+                  {% if messages %}
+                  {% for message in messages %}
+                  <div
+                     class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show"
+                     role="alert">
+                     {{ message }}
+                  </div>
+                  {% endfor %}
+                  {% endif %}
+                  <form method="POST">
+                     {% csrf_token %}
+
+                     <div class="row">
+
+                        <div class="col-12">
+                           <h5 class="form-title"><span>Leave Application Information</span></h5>
+                        </div>
+
+                        <!-- Student -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Student Name</label>
+                              <input type="text" class="form-control" name="student_name" value="{{ leave.student_name }}">
+                           </div>
+                        </div>
+
+                        <!-- From Date -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>From Date</label>
+                              <input type="date" class="form-control" name="from_date" value="{{ leave.from_date|date:'Y-m-d' }}">
+                           </div>
+                        </div>
+
+                        <!-- To Date -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>To Date</label>
+                              <input type="date" class="form-control" name="to_date" value="{{ leave.to_date|date:'Y-m-d' }}">
+                           </div>
+                        </div>
+
+                        <!-- Reason -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Reason</label>
+                              <textarea class="form-control" name="reason" rows="3">{{ leave.reason }}</textarea>
+                           </div>
+                        </div>
+
+                     </div>
+                     <!-- Submit -->
+                     <div class="col-12">
+                        <button type="submit" class="btn btn-primary">Update</button>
+                        <a href="{% url 'list-leave' %}" class="btn btn-secondary ml-2">Cancel</a>
+                     </div>
+
+                  </form>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+{% endblock content %}

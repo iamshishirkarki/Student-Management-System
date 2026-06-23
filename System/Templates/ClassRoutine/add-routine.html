@@ -1,0 +1,109 @@
+{% extends 'Home/base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+   label.required::after {
+      content: " *";
+      color: red;
+   }
+</style>
+
+<div class="page-wrapper">
+   <div class="content container-fluid">
+      <div class="page-header">
+         <div class="row align-items-center">
+            <div class="col">
+               <h3 class="page-title">Add Class Routine</h3>
+               <ul class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="{% url 'list-routine' %}">Class Routine</a></li>
+                  <li class="breadcrumb-item active">Add Routine</li>
+               </ul>
+            </div>
+         </div>
+      </div>
+      <div class="row">
+         <div class="col-sm-12">
+            <div class="card">
+               <div class="card-body">
+                  {% if messages %}
+                  {% for message in messages %}
+                  <div class="alert alert-success alert-dismissible fade show" role="alert">
+                     {{ message }}
+                  </div>
+                  {% endfor %}
+                  {% endif %}
+                  <form method="POST">
+                     {% csrf_token %}
+
+                     <div class="row">
+
+                        <div class="col-12">
+                           <h5 class="form-title"><span>Routine Information</span></h5>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Subject</label>
+                              <select name="subject" class="form-control" required>
+                                 <option value="">Select Subject</option>
+                                 {% for subject in routineForm.subject.field.queryset %}
+                                 <option value="{{ subject.pk }}">{{ subject.name }}</option>
+                                 {% endfor %}
+                              </select>
+                              {% if routineForm.subject.errors %}
+                              <small class="text-danger">{{ routineForm.subject.errors.0 }}</small>
+                              {% endif %}
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Day</label>
+                              <select name="day" class="form-control" required>
+                                 <option value="Monday">Monday</option>
+                                 <option value="Tuesday">Tuesday</option>
+                                 <option value="Wednesday">Wednesday</option>
+                                 <option value="Thursday">Thursday</option>
+                                 <option value="Friday">Friday</option>
+                                 <option value="Saturday">Saturday</option>
+                                 <option value="Sunday">Sunday</option>
+                              </select>
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Start Time</label>
+                              <input type="time" class="form-control" name="start_time" required>
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">End Time</label>
+                              <input type="time" class="form-control" name="end_time" required>
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Room No</label>
+                              <input type="text" class="form-control" name="room_number" required>
+                           </div>
+                        </div>
+
+                     </div>
+                     <div class="col-12">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                     </div>
+
+                  </form>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+{% endblock content %}

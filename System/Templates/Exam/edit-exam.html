@@ -1,0 +1,137 @@
+{% extends 'Home/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="page-wrapper">
+   <div class="content container-fluid">
+      <div class="page-header">
+         <div class="row align-items-center">
+            <div class="col">
+               <h3 class="page-title">Edit Exam</h3>
+               <ul class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="{% url 'list-exam' %}">Exam List</a></li>
+                  <li class="breadcrumb-item active">Edit Exam</li>
+               </ul>
+            </div>
+         </div>
+      </div>
+
+      <div class="row">
+         <div class="col-sm-12">
+            <div class="card">
+               <div class="card-body">
+                  {% if messages %}
+                  {% for message in messages %}
+                  <div
+                     class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show"
+                     role="alert">
+                     {{ message }}
+                  </div>
+                  {% endfor %}
+                  {% endif %}
+                  <form method="POST">
+                     {% csrf_token %}
+
+                     <div class="row">
+
+                        <div class="col-12">
+                           <h5 class="form-title"><span>Exam Information</span></h5>
+                        </div>
+
+                        <!-- Exam Name -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Exam Name</label>
+                              <input type="text" class="form-control" name="name" value="{{ exam.name }}">
+                           </div>
+                        </div>
+
+                        <!-- Subject -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Subject</label>
+                              <select name="subject" class="form-control">
+                                 {% for subject in examForm.subject.field.queryset %}
+                                 <option value="{{ subject.pk }}" {% if exam.subject.pk == subject.pk %}selected{% endif %}>
+                                    {{ subject.name }} ({{ subject.code }})
+                                 </option>
+                                 {% endfor %}
+                              </select>
+                           </div>
+                        </div>
+
+                        <!-- Exam Type -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Exam Type</label>
+                              <select name="exam_type" class="form-control">
+                                 <option value="Unit Test" {% if exam.exam_type == 'Unit Test' %}selected{% endif %}>Unit Test</option>
+                                 <option value="Mid Term" {% if exam.exam_type == 'Mid Term' %}selected{% endif %}>Mid Term</option>
+                                 <option value="Final" {% if exam.exam_type == 'Final' %}selected{% endif %}>Final</option>
+                                 <option value="Other" {% if exam.exam_type == 'Other' %}selected{% endif %}>Other</option>
+                              </select>
+                           </div>
+                        </div>
+
+                        <!-- Exam Date -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Exam Date</label>
+                              <input type="date" class="form-control" name="exam_date" value="{{ exam.exam_date|date:'Y-m-d' }}">
+                           </div>
+                        </div>
+
+                        <!-- Start Time -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Start Time</label>
+                              <input type="time" class="form-control" name="start_time" value="{{ exam.start_time|time:'H:i' }}">
+                           </div>
+                        </div>
+
+                        <!-- End Time -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>End Time</label>
+                              <input type="time" class="form-control" name="end_time" value="{{ exam.end_time|time:'H:i' }}">
+                           </div>
+                        </div>
+
+                        <!-- Total Marks -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Total Marks</label>
+                              <input type="number" class="form-control" name="total_marks" value="{{ exam.total_marks }}" min="1">
+                           </div>
+                        </div>
+
+                        <!-- Passing Marks -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Passing Marks</label>
+                              <input type="number" class="form-control" name="passing_marks" value="{{ exam.passing_marks }}" min="1">
+                           </div>
+                        </div>
+
+                        <div class="col-12">
+                           <button type="submit" class="btn btn-primary">Update</button>
+                           <a href="{% url 'list-exam' %}" class="btn btn-secondary ml-2">Cancel</a>
+                        </div>
+
+                     </div>
+                  </form>
+
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+<script src="{% static 'assets/js/jquery-3.6.0.min.js' %}"></script>
+<script src="{% static 'assets/js/popper.min.js' %}"></script>
+<script src="{% static 'assets/plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'assets/plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+<script src="{% static 'assets/js/script.js' %}"></script>
+
+{% endblock content %}

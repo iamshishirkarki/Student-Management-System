@@ -1,0 +1,35 @@
+{% extends 'Home/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="page-wrapper">
+   <div class="content container-fluid">
+      <div class="page-header">
+         <div class="row align-items-center">
+            <div class="col">
+               <h3 class="page-title">Delete Subject</h3>
+               <ul class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="{% url 'list-subject' %}">Subjects</a></li>
+                  <li class="breadcrumb-item active">Delete Subject</li>
+               </ul>
+            </div>
+         </div>
+      </div>
+      <div class="row">
+         <div class="col-sm-12">
+            <div class="card">
+               <div class="card-body">
+                  <p>Are you sure you want to delete subject <strong>{{ subject.name }} ({{ subject.code }})</strong>?</p>
+                  <form method="POST">
+                     {% csrf_token %}
+                     <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                     <a href="{% url 'list-subject' %}" class="btn btn-secondary">Cancel</a>
+                  </form>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,111 @@
+{% extends 'Home/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="page-wrapper">
+   <div class="content container-fluid">
+      <div class="page-header">
+         <div class="row align-items-center">
+            <div class="col">
+               <h3 class="page-title">Edit Class Routine</h3>
+               <ul class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="{% url 'list-routine' %}">Class Routine</a></li>
+                  <li class="breadcrumb-item active">Edit Routine</li>
+               </ul>
+            </div>
+         </div>
+      </div>
+
+      <div class="row">
+         <div class="col-sm-12">
+            <div class="card">
+               <div class="card-body">
+                  {% if messages %}
+                  {% for message in messages %}
+                  <div
+                     class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show"
+                     role="alert">
+                     {{ message }}
+                  </div>
+                  {% endfor %}
+                  {% endif %}
+                  <form method="POST">
+                     {% csrf_token %}
+
+                     <div class="row">
+
+                        <div class="col-12">
+                           <h5 class="form-title"><span>Routine Information</span></h5>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Subject</label>
+                              <select name="subject" class="form-control">
+                                 {% for subject in routineForm.subject.field.queryset %}
+                                 <option value="{{ subject.pk }}" {% if routine.subject.pk == subject.pk %}selected{% endif %}>
+                                    {{ subject.name }}
+                                 </option>
+                                 {% endfor %}
+                              </select>
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Day</label>
+                              <select name="day" class="form-control">
+                                 <option value="Monday" {% if routine.day == 'Monday' %}selected{% endif %}>Monday</option>
+                                 <option value="Tuesday" {% if routine.day == 'Tuesday' %}selected{% endif %}>Tuesday</option>
+                                 <option value="Wednesday" {% if routine.day == 'Wednesday' %}selected{% endif %}>Wednesday</option>
+                                 <option value="Thursday" {% if routine.day == 'Thursday' %}selected{% endif %}>Thursday</option>
+                                 <option value="Friday" {% if routine.day == 'Friday' %}selected{% endif %}>Friday</option>
+                                 <option value="Saturday" {% if routine.day == 'Saturday' %}selected{% endif %}>Saturday</option>
+                                 <option value="Sunday" {% if routine.day == 'Sunday' %}selected{% endif %}>Sunday</option>
+                              </select>
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Start Time</label>
+                              <input type="time" class="form-control" name="start_time" value="{{ routine.start_time|time:'H:i' }}">
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>End Time</label>
+                              <input type="time" class="form-control" name="end_time" value="{{ routine.end_time|time:'H:i' }}">
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Room No</label>
+                              <input type="text" class="form-control" name="room_number" value="{{ routine.room_number }}">
+                           </div>
+                        </div>
+
+                        <div class="col-12">
+                           <button type="submit" class="btn btn-primary">Update</button>
+                           <a href="{% url 'list-routine' %}" class="btn btn-secondary ml-2">Cancel</a>
+                        </div>
+
+                     </div>
+                  </form>
+
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+<script src="{% static 'assets/js/jquery-3.6.0.min.js' %}"></script>
+<script src="{% static 'assets/js/popper.min.js' %}"></script>
+<script src="{% static 'assets/plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'assets/plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+<script src="{% static 'assets/js/script.js' %}"></script>
+
+{% endblock content %}

@@ -1,0 +1,54 @@
+{% extends 'Home/base.html' %}
+
+{% block content %}
+
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+
+            <div class="col-md-6">
+
+                <div class="card shadow-sm text-center">
+
+                    <div class="card-body">
+
+                        <h3 class="mb-3 text-danger">
+                            Are you sure you want to delete?
+                        </h3>
+
+                        <h5 class="mb-4">
+                            {{ student.first_name }} {{ student.last_name }}
+                        </h5>
+
+                        <p class="text-muted">
+                            This action cannot be undone.
+                        </p>
+
+                        <div class="d-flex justify-content-center gap-3 mt-4">
+
+                            <form method="POST">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger">
+                                    Delete
+                                </button>
+                            </form>
+
+                            <a href="{% url 'list-student' %}" class="btn btn-secondary" style="margin-left: 15px;">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

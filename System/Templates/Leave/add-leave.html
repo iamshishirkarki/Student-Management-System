@@ -1,0 +1,103 @@
+{% extends 'Home/base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+   label.required::after {
+      content: " *";
+      color: red;
+   }
+</style>
+
+<div class="page-wrapper">
+   <div class="content container-fluid">
+      <div class="page-header">
+         <div class="row align-items-center">
+            <div class="col">
+               <h3 class="page-title">Add Leave Application</h3>
+               <ul class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="{% url 'list-leave' %}">Leave Applications</a></li>
+                  <li class="breadcrumb-item active">Add Leave</li>
+               </ul>
+            </div>
+         </div>
+      </div>
+      <div class="row">
+         <div class="col-sm-12">
+            <div class="card">
+               <div class="card-body">
+                  {% if messages %}
+                  {% for message in messages %}
+                  <div class="alert alert-success alert-dismissible fade show" role="alert">
+                     {{ message }}
+                  </div>
+                  {% endfor %}
+                  {% endif %}
+                  <form method="POST">
+                     {% csrf_token %}
+
+                     <div class="row">
+
+                        <div class="col-12">
+                           <h5 class="form-title"><span>Leave Application Information</span></h5>
+                        </div>
+
+                        <!-- Student -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Student Name</label>
+                              <input type="text" class="form-control" name="student_name" required>
+                              {% if leaveForm.student_name.errors %}
+                              <small class="text-danger">{{ leaveForm.student_name.errors.0 }}</small>
+                              {% endif %}
+                           </div>
+                        </div>
+
+                        <!-- From Date -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">From Date</label>
+                              <input type="date" class="form-control" name="from_date" required>
+                              {% if leaveForm.from_date.errors %}
+                              <small class="text-danger">{{ leaveForm.from_date.errors.0 }}</small>
+                              {% endif %}
+                           </div>
+                        </div>
+
+                        <!-- To Date -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">To Date</label>
+                              <input type="date" class="form-control" name="to_date" required>
+                              {% if leaveForm.to_date.errors %}
+                              <small class="text-danger">{{ leaveForm.to_date.errors.0 }}</small>
+                              {% endif %}
+                           </div>
+                        </div>
+
+                        <!-- Reason -->
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Reason</label>
+                              <textarea class="form-control" name="reason" rows="3" required></textarea>
+                              {% if leaveForm.reason.errors %}
+                              <small class="text-danger">{{ leaveForm.reason.errors.0 }}</small>
+                              {% endif %}
+                           </div>
+                        </div>
+
+                     </div>
+                     <!-- Submit -->
+                     <div class="col-12">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                     </div>
+
+                  </form>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+{% endblock content %}

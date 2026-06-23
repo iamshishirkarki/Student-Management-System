@@ -1,0 +1,282 @@
+{% extends 'Home/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="page-wrapper">
+   <div class="content container-fluid">
+      <div class="page-header">
+         <div class="row align-items-center">
+            <div class="col">
+               <h3 class="page-title">Edit Students</h3>
+               <ul class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#">Students</a></li>
+                  <li class="breadcrumb-item active">Edit Students</li>
+               </ul>
+            </div>
+         </div>
+      </div>
+
+      <div class="row">
+         <div class="col-sm-12">
+            <div class="card">
+               <div class="card-body">
+                  {% if messages %}
+                  {% for message in messages %}
+
+                  <div
+                     class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show"
+                     role="alert">
+                     {{ message }}
+                  </div>
+
+                  {% endfor %}
+                  {% endif %}
+                  <form method="POST" enctype="multipart/form-data">
+                     {% csrf_token %}
+
+                     <div class="row">
+
+                        <div class="col-12">
+                           <h5 class="form-title"><span>Student Information</span></h5>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>First Name</label>
+                              <input type="text" class="form-control" name="first_name"
+                                 value="{{ student.first_name }}">
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Last Name</label>
+                              <input type="text" class="form-control" name="last_name" value="{{ student.last_name }}">
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Student Id</label>
+                              <input type="text" class="form-control" name="student_id"
+                                 value="{{ student.student_id }}">
+                                 {% if studentForm.student_id.errors %}
+                                 <small class="text-danger">
+                                    {{ studentForm.student_id.errors.0 }}
+                                 </small>
+                                 {% endif %}
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Gender</label>
+                              <select class="form-control" name="gender">
+                                 <option value="Male" {% if student.gender == "Male" %}selected{% endif %}>Male</option>
+                                 <option value="Female" {% if student.gender == "Female" %}selected{% endif %}>Female
+                                 </option>
+                                 <option value="Other" {% if student.gender == "Other" %}selected{% endif %}>Other
+                                 </option>
+                              </select>
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Date of Birth</label>
+                              <input type="date" class="form-control" name="date_of_birth"
+                                 value="{{ student.date_of_birth|date:'Y-m-d' }}">
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Class</label>
+                              <input type="text" class="form-control" name="student_class"
+                                 value="{{ student.student_class }}">
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Religion</label>
+                              <input type="text" class="form-control" name="religion" value="{{ student.religion }}">
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Joining Date</label>
+                              <input type="date" class="form-control" name="joining_date"
+                                 value="{{ student.joining_date|date:'Y-m-d' }}">
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Mobile Number</label>
+                              <input type="text" class="form-control" name="student_number"
+                                 value="{{ student.student_number }}">
+
+                              {% if studentForm.student_number.errors %}
+                              <small class="text-danger">
+                                 {{ studentForm.student_number.errors.0 }}
+                              </small>
+                              {% endif %}
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label class="required">Email</label>
+                              <input type="email" class="form-control" name="student_email"
+                                 value="{{student.student_email}}">
+
+                              {% if studentForm.student_email.errors %}
+                              <small class="text-danger">
+                                 {{ studentForm.student_email.errors.0 }}
+                              </small>
+                              {% endif %}
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Admission Number</label>
+                              <input type="text" class="form-control" name="admission_number"
+                                 value="{{ student.admission_number }}">
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Section</label>
+                              <input type="text" class="form-control" name="section" value="{{ student.section }}">
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Student Image</label>
+                              <input type="file" class="form-control" name="student_image">
+                           </div>
+                        </div>
+
+                        <!-- PARENT INFO -->
+                        <div class="col-12">
+                           <h5 class="form-title"><span>Parent Information</span></h5>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Father's Name</label>
+                              <input type="text" class="form-control" name="father_name"
+                                 value="{{ student.parent.father_name }}">
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Father's Occupation</label>
+                              <input type="text" class="form-control" name="father_occupation"
+                                 value="{{ student.parent.father_occupation }}">
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Father's Mobile</label>
+                              <input type="text" class="form-control" name="father_mobile"
+                                 value="{{ student.parent.father_mobile }}">
+
+                              {% if parentForm.father_mobile.errors %}
+                              <small class="text-danger">
+                                 {{ parentForm.father_mobile.errors.0 }}
+                              </small>
+                              {% endif %}
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Father's Email</label>
+                              <input type="email" class="form-control" name="father_email"
+                                 value="{{student.parent.father_email}}">
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Mother's Name</label>
+                              <input type="text" class="form-control" name="mother_name"
+                                 value="{{ student.parent.mother_name }}">
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Mother's Occupation</label>
+                              <input type="text" class="form-control" name="mother_occupation"
+                                 value="{{ student.parent.mother_occupation }}">
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Mother's Mobile</label>
+                              <input type="text" class="form-control" name="mother_mobile"
+                                 value="{{ student.parent.mother_mobile }}">
+
+                              {% if parentForm.mother_mobile.errors %}
+                              <small class="text-danger">
+                                 {{ parentForm.mother_mobile.errors.0 }}
+                              </small>
+                              {% endif %}
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Mother's Email</label>
+                              <input type="email" class="form-control" name="mother_email"
+                                 value="{{ student.parent.mother_email }}">
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Present Address</label>
+                              <textarea class="form-control"
+                                 name="present_address">{{ student.parent.present_address }}</textarea>
+                           </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Permanent Address</label>
+                              <textarea class="form-control"
+                                 name="permanent_address">{{ student.parent.permanent_address }}</textarea>
+                           </div>
+                        </div>
+
+                        <div class="col-12">
+                           <button type="submit" class="btn btn-primary">Update</button>
+                        </div>
+
+                     </div>
+                  </form>
+
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+<script src="{% static 'assets/js/jquery-3.6.0.min.js' %}"></script>
+<script src="{% static 'assets/js/popper.min.js' %}"></script>
+<script src="{% static 'assets/plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'assets/plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+<script src="{% static 'assets/js/script.js' %}"></script>
+
+{% endblock content %}
