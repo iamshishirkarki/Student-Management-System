@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="48" viewBox="0 0 220 48" role="img" aria-labelledby="title">
+  <title id="title">CampusFlow</title>
+  <rect x="2" y="4" width="40" height="40" rx="12" fill="#147ee8"/>
+  <path d="M9 16c5-2 9-1 13 2v15c-4-3-8-4-13-2V16Zm27 0c-5-2-9-1-13 2v15c4-3 8-4 13-2V16Z" fill="#fff"/>
+  <path d="M21 18v15" fill="none" stroke="#147ee8" stroke-width="1.5"/>
+  <text x="52" y="32" fill="#fff" font-family="Arial, sans-serif" font-size="23" font-weight="700">CampusFlow</text>
+</svg>

@@ -12,7 +12,6 @@ def signup(request):
         last_name = request.POST['last_name']
         email = request.POST['email']
         password = request.POST['password']
-        role = request.POST['role']
 
         if CustomUser.objects.filter(email=email).exists():
             messages.error(request, 'An account with this email already exists.')
@@ -26,12 +25,7 @@ def signup(request):
             password=password,
         )
 
-        if role == 'student':
-            user.is_student = True
-        elif role == 'teacher':
-            user.is_teacher = True
-        elif role == 'admin':
-            user.is_admin = True
+        user.is_student = True
 
         user.save()
 
@@ -47,17 +41,25 @@ def login_view(request):
         email = request.POST['email']
         password = request.POST['password']
 
-        user = authenticate(request, username=email, password=password)
+        account = CustomUser.objects.filter(email=email).first()
+        if account:
+            user = authenticate(
+                request,
+                username=account.username,
+                password=password,
+            )
+        else:
+            user = authenticate(request, username=email, password=password)
 
         if user is not None:
             login(request, user)
             messages.success(request, 'Login Successful!')
 
-            if user.is_admin:
+            if user.is_superuser or user.is_staff or getattr(user, 'is_admin', False):
                 return redirect("student-dashboard")
-            elif user.is_teacher:
+            elif getattr(user, 'is_teacher', False):
                 return redirect("teacher_dashboard")
-            elif user.is_student:
+            elif getattr(user, 'is_student', False):
                 return redirect("student-dashboard")
             else:
                 return redirect("index")

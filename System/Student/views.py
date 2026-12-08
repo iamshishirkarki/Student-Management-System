@@ -1,10 +1,13 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.http import HttpResponseForbidden, HttpResponseNotAllowed
 from .models import Parent, Student
 from ClassRoutine.models import DailyRoutine
 from Holiday.models import Holiday
 from .forms import StudentForm, ParentForm
 from django.db import transaction
+from authentication.models import CustomUser
 
 def addStudent(request):
     if request.user.is_authenticated and request.user.is_student:
@@ -44,12 +47,75 @@ def addStudent(request):
     return render(request, 'Student/add-student.html', context)
 
 def listStudent(request):
-    students= Student.objects.select_related('parent').all()
+    students = [
+        {
+            'student_id': student.student_id,
+            'email': student.student_email,
+            'first_name': student.first_name,
+            'last_name': student.last_name,
+            'student_class': student.student_class,
+            'section': student.section,
+            'date_of_birth': student.date_of_birth,
+            'parent_name': student.parent.father_name,
+            'student_number': student.student_number,
+            'address': student.parent.present_address,
+            'profile': student,
+        }
+        for student in Student.objects.select_related('parent').all()
+    ]
+
+    registered_students = CustomUser.objects.filter(
+        is_student=True,
+        student_profile__isnull=True,
+    ).order_by('first_name', 'last_name', 'email')
+
+    students.extend(
+        {
+            'student_id': '',
+            'email': user.email,
+            'first_name': user.first_name or user.email,
+            'last_name': user.last_name,
+            'student_class': '',
+            'section': '',
+            'date_of_birth': None,
+            'parent_name': '',
+            'student_number': '',
+            'address': '',
+            'profile': None,
+            'user_id': user.pk,
+        }
+        for user in registered_students
+    )
 
     context= {
         'students': students,
     }
     return render(request, 'Student/students-list.html', context)
+
+
+@login_required
+def deleteRegisteredStudent(request, user_id):
+    if request.method != 'POST':
+        return HttpResponseNotAllowed(['POST'])
+
+    if not (
+        request.user.is_admin
+        or request.user.is_staff
+        or request.user.is_superuser
+    ):
+        return HttpResponseForbidden()
+
+    user = get_object_or_404(
+        CustomUser,
+        pk=user_id,
+        is_student=True,
+        is_admin=False,
+        is_staff=False,
+        is_superuser=False,
+    )
+    user.delete()
+    messages.success(request, 'Registered student account deleted.')
+    return redirect('list-student')
     
 def viewStudent(request, slug):
     student= get_object_or_404(Student.objects.select_related('parent'), slug=slug)
